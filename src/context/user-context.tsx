@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
@@ -18,8 +19,18 @@ export interface UserProfile {
     interests?: string;
 }
 
+export interface UserActivity {
+    id: string;
+    service: string;
+    category: string;
+    date: Date;
+    status: 'En cours' | 'Terminé' | 'Approuvé' | 'Rejeté';
+}
+
+
 interface UserContextType {
   user: UserProfile | null;
+  activities: UserActivity[];
   loading: boolean;
   login: () => void;
   logout: () => void;
@@ -45,8 +56,17 @@ const mockUser: UserProfile = {
   interests: 'Codage, randonnée, lecture',
 };
 
+const mockActivities: UserActivity[] = [
+    { id: '1', service: 'Analyse de CV', category: 'Outil IA', date: new Date('2024-07-15'), status: 'Terminé' },
+    { id: '2', service: 'Demande de Micro-crédit', category: 'Micro-finance', date: new Date('2024-07-10'), status: 'Approuvé' },
+    { id: '3', service: 'Inscription Formation "Développement Web"', category: 'Formation', date: new Date('2024-07-05'), status: 'En cours' },
+    { id: '4', service: 'Recommandations personnalisées', category: 'Outil IA', date: new Date('2024-06-28'), status: 'Terminé' },
+];
+
+
 export const UserProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<UserProfile | null>(null);
+  const [activities, setActivities] = useState<UserActivity[]>([]);
   const [loading, setLoading] = useState(false);
 
   const login = () => {
@@ -54,12 +74,14 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     // Simulate API call
     setTimeout(() => {
       setUser(mockUser);
+      setActivities(mockActivities);
       setLoading(false);
     }, 500);
   };
 
   const logout = () => {
     setUser(null);
+    setActivities([]);
   };
 
   const updateUser = (profile: UserProfile) => {
@@ -67,7 +89,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <UserContext.Provider value={{ user, loading, login, logout, updateUser }}>
+    <UserContext.Provider value={{ user, loading, login, logout, updateUser, activities }}>
       {children}
     </UserContext.Provider>
   );
