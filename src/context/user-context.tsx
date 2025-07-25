@@ -27,10 +27,18 @@ export interface UserActivity {
     status: 'En cours' | 'Terminé' | 'Approuvé' | 'Rejeté';
 }
 
+export interface UserReferral {
+    id: string;
+    name: string;
+    date: Date;
+    status: 'Actif' | 'En attente';
+}
+
 
 interface UserContextType {
   user: UserProfile | null;
   activities: UserActivity[];
+  referrals: UserReferral[];
   loading: boolean;
   login: () => void;
   logout: () => void;
@@ -63,10 +71,17 @@ const mockActivities: UserActivity[] = [
     { id: '4', service: 'Recommandations personnalisées', category: 'Outil IA', date: new Date('2024-06-28'), status: 'Terminé' },
 ];
 
+const mockReferrals: UserReferral[] = [
+    { id: '1', name: 'Mamadou Sow', date: new Date('2024-07-20'), status: 'Actif' },
+    { id: '2', name: 'Bineta Fall', date: new Date('2024-07-18'), status: 'Actif' },
+    { id: '3', name: 'Ousmane Camara', date: new Date('2024-07-12'), status: 'En attente' },
+];
+
 
 export const UserProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [activities, setActivities] = useState<UserActivity[]>([]);
+  const [referrals, setReferrals] = useState<UserReferral[]>([]);
   const [loading, setLoading] = useState(false);
 
   const login = () => {
@@ -75,6 +90,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     setTimeout(() => {
       setUser(mockUser);
       setActivities(mockActivities);
+      setReferrals(mockReferrals);
       setLoading(false);
     }, 500);
   };
@@ -82,6 +98,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
   const logout = () => {
     setUser(null);
     setActivities([]);
+    setReferrals([]);
   };
 
   const updateUser = (profile: UserProfile) => {
@@ -89,7 +106,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <UserContext.Provider value={{ user, loading, login, logout, updateUser, activities }}>
+    <UserContext.Provider value={{ user, loading, login, logout, updateUser, activities, referrals }}>
       {children}
     </UserContext.Provider>
   );

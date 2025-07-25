@@ -14,7 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-import { CalendarIcon, User, Loader2, ListOrdered, Link, Copy } from "lucide-react";
+import { CalendarIcon, User, Loader2, ListOrdered, Link, Copy, Users } from "lucide-react";
 import React, { useEffect } from "react";
 import { useUser } from "@/context/user-context";
 import { useForm, Controller } from "react-hook-form";
@@ -22,7 +22,7 @@ import { useToast } from "@/hooks/use-toast";
 import type { UserProfile } from "@/context/user-context";
 
 export default function AccountPage() {
-    const { user, updateUser, loading, activities } = useUser();
+    const { user, updateUser, loading, activities, referrals } = useUser();
     const { toast } = useToast();
     const { register, handleSubmit, control, reset, formState: { isSubmitting, isDirty } } = useForm<UserProfile>();
 
@@ -248,6 +248,41 @@ export default function AccountPage() {
                            Copier
                         </Button>
                    </div>
+                </CardContent>
+            </Card>
+
+            <Card className="max-w-4xl mx-auto w-full">
+                <CardHeader>
+                    <CardTitle className="font-headline text-3xl flex items-center gap-2">
+                       <Users /> Mes Filleuls
+                    </CardTitle>
+                    <CardDescription>Voici la liste des utilisateurs que vous avez parrainés.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                   <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Nom</TableHead>
+                                <TableHead>Date d'inscription</TableHead>
+                                <TableHead className="text-right">Statut</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {referrals.map((referral) => (
+                                <TableRow key={referral.id}>
+                                    <TableCell className="font-medium">{referral.name}</TableCell>
+                                    <TableCell>{format(referral.date, 'dd/MM/yyyy')}</TableCell>
+                                    <TableCell className="text-right">
+                                        <Badge variant={
+                                            referral.status === 'Actif' ? 'default' : 'secondary'
+                                        }>
+                                            {referral.status}
+                                        </Badge>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
                 </CardContent>
             </Card>
 
