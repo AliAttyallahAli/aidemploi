@@ -84,7 +84,7 @@ export default function MicroFinancePage() {
                   Téléchargez notre guide de candidature pour préparer votre dossier et mettez toutes les chances de votre côté.
                 </p>
               </CardContent>
-              <CardFooter className="flex-col items-start gap-4">
+              <CardFooter className="flex-col items-stretch gap-4">
                 <Button asChild className="w-full">
                   <Link href="#">
                     <FileText className="mr-2 h-4 w-4" /> Télécharger le guide
