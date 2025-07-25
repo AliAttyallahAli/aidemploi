@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Leaf, ChevronDown } from 'lucide-react';
+import { Menu, Leaf, ChevronDown, User } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import {
@@ -10,7 +10,10 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
+import { useUser } from '@/context/user-context';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 const navLinks = [
   { href: '/jobs', label: 'Emplois' },
@@ -29,6 +32,7 @@ const navLinks = [
 
 export function Header() {
   const pathname = usePathname();
+  const { user, login, logout } = useUser();
 
   const renderNavLinks = () => (
     navLinks.map((link) => (
@@ -84,8 +88,34 @@ export function Header() {
           {renderNavLinks()}
         </nav>
         <div className="hidden items-center gap-2 md:flex">
-          <Button variant="outline" asChild><Link href="/account">Se Connecter</Link></Button>
-          <Button asChild><Link href="/account">S'inscrire</Link></Button>
+          {user ? (
+             <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="flex items-center gap-2">
+                     <Avatar className="h-8 w-8">
+                        <AvatarImage src={user.avatar} alt={user.firstname} />
+                        <AvatarFallback>{user.firstname.charAt(0)}{user.lastname.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <span>{user.firstname} {user.lastname}</span>
+                    <ChevronDown className="h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem asChild>
+                    <Link href="/account">Mon Profil</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={logout}>
+                    Se déconnecter
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <>
+              <Button variant="outline" onClick={login}>Se Connecter</Button>
+              <Button onClick={login}>S'inscrire</Button>
+            </>
+          )}
         </div>
         <div className="md:hidden">
           <Sheet>
@@ -107,8 +137,17 @@ export function Header() {
                     </Link>
                 ))}
                 <div className="mt-4 flex flex-col gap-2">
-                    <Button variant="outline" asChild><Link href="/account" className="w-full">Se Connecter</Link></Button>
-                    <Button asChild><Link href="/account" className="w-full">S'inscrire</Link></Button>
+                    {user ? (
+                      <>
+                        <Button variant="outline" asChild><Link href="/account" className="w-full">Mon Profil</Link></Button>
+                        <Button onClick={logout} className="w-full">Se déconnecter</Button>
+                      </>
+                    ) : (
+                      <>
+                        <Button variant="outline" onClick={login} className="w-full">Se Connecter</Button>
+                        <Button onClick={login} className="w-full">S'inscrire</Button>
+                      </>
+                    )}
                 </div>
               </nav>
             </SheetContent>
