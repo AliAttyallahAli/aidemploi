@@ -2,7 +2,7 @@
 'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Leaf, ChevronDown } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -134,12 +134,14 @@ export function Header() {
                 <span className="sr-only">Ouvrir le menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right">
+            <SheetContent side="right" className="p-0">
               <SheetHeader className='p-4 border-b'>
-                  <Link href="/" onClick={closeSheet} className="flex items-center gap-2">
-                      <Leaf className="h-8 w-8 text-primary" />
-                      <span className="font-headline text-xl font-bold text-primary">AIDEEMPLOI Connect</span>
-                  </Link>
+                  <SheetTitle>
+                    <Link href="/" onClick={closeSheet} className="flex items-center gap-2">
+                        <Leaf className="h-8 w-8 text-primary" />
+                        <span className="font-headline text-xl font-bold text-primary">AIDEEMPLOI Connect</span>
+                    </Link>
+                  </SheetTitle>
               </SheetHeader>
               <div className="flex flex-col h-full">
                 {user && (
