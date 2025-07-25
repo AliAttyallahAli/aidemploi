@@ -14,7 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-import { CalendarIcon, User, Loader2, ListOrdered } from "lucide-react";
+import { CalendarIcon, User, Loader2, ListOrdered, Link, Copy } from "lucide-react";
 import React, { useEffect } from "react";
 import { useUser } from "@/context/user-context";
 import { useForm, Controller } from "react-hook-form";
@@ -40,6 +40,16 @@ export default function AccountPage() {
         });
         reset(data); // To reset the dirty state
     };
+    
+    const referralLink = user ? `https://aideemploi.com/r/${user.firstname.toLowerCase()}-${user.lastname.toLowerCase()}` : '';
+    
+    const copyToClipboard = () => {
+        navigator.clipboard.writeText(referralLink);
+        toast({
+            title: "Copié !",
+            description: "Le lien de parrainage a été copié dans le presse-papiers.",
+        })
+    }
 
     if (loading) {
         return (
@@ -222,6 +232,24 @@ export default function AccountPage() {
                     </CardContent>
                 </Card>
             </form>
+            
+             <Card className="max-w-4xl mx-auto w-full">
+                <CardHeader>
+                    <CardTitle className="font-headline text-3xl flex items-center gap-2">
+                       <Link /> Parrainage
+                    </CardTitle>
+                    <CardDescription>Partagez ce lien pour parrainer de nouveaux utilisateurs et bénéficiez d'avantages.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                   <div className="flex flex-col sm:flex-row gap-2">
+                       <Input value={referralLink} readOnly />
+                       <Button onClick={copyToClipboard} className="w-full sm:w-auto">
+                           <Copy className="mr-2 h-4 w-4" />
+                           Copier
+                        </Button>
+                   </div>
+                </CardContent>
+            </Card>
 
             <Card className="max-w-4xl mx-auto w-full">
                 <CardHeader>
@@ -266,3 +294,5 @@ export default function AccountPage() {
     </div>
   );
 }
+
+    
