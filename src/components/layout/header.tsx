@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Leaf, ChevronDown } from 'lucide-react';
+import { Menu, Leaf, ChevronDown, User, Shield } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import {
@@ -106,12 +106,16 @@ export function Header() {
                     <ChevronDown className="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
+                <DropdownMenuContent align="end" className="w-56">
                   <DropdownMenuItem asChild>
-                    <Link href="/account">Mon Profil</Link>
+                    <Link href="/account" className="flex items-center gap-2">
+                      <User /> Mon Profil
+                    </Link>
                   </DropdownMenuItem>
                    <DropdownMenuItem asChild>
-                    <Link href="/admin">Admin</Link>
+                    <Link href="/admin" className="flex items-center gap-2">
+                      <Shield /> Espace Admin
+                    </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={logout}>
@@ -189,13 +193,19 @@ export function Header() {
                   {user && (
                     <>
                       <Separator className="my-4" />
-                       <p className='px-3 text-sm font-semibold text-muted-foreground mb-2'>Administration</p>
+                       <p className='px-3 text-sm font-semibold text-muted-foreground mb-2'>Mon Espace</p>
                        <div className='grid gap-1'>
+                          <Link href="/account" onClick={closeSheet} className={cn(
+                            'flex w-full items-center py-2 text-base font-medium rounded-md px-3',
+                            pathname === '/account' ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                          )}>
+                              Mon Profil
+                          </Link>
                           <Link href="/admin" onClick={closeSheet} className={cn(
                             'flex w-full items-center py-2 text-base font-medium rounded-md px-3',
                             pathname === '/admin' ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
                           )}>
-                              Admin
+                              Espace Admin
                           </Link>
                       </div>
                     </>
