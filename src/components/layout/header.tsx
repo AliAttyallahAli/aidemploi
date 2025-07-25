@@ -79,10 +79,6 @@ export function Header() {
       )
     ))
   );
-  
-  const mobileNavLinks = navLinks.flatMap(link => 
-    link.isDropdown && link.subLinks ? link.subLinks : { href: link.href!, label: link.label }
-  );
 
   const closeSheet = () => setIsSheetOpen(false);
 
@@ -139,9 +135,11 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right">
-              <SheetHeader>
-                <SheetTitle className="sr-only">Menu</SheetTitle>
-                <SheetDescription className="sr-only">Navigation principale</SheetDescription>
+              <SheetHeader className='p-4 border-b'>
+                  <Link href="/" onClick={closeSheet} className="flex items-center gap-2">
+                      <Leaf className="h-8 w-8 text-primary" />
+                      <span className="font-headline text-xl font-bold text-primary">AIDEEMPLOI Connect</span>
+                  </Link>
               </SheetHeader>
               <div className="flex flex-col h-full">
                 {user && (
@@ -158,24 +156,46 @@ export function Header() {
                         </Link>
                     </div>
                 )}
-                <nav className="grid gap-1 p-4 flex-grow">
-                  {mobileNavLinks.map(link => (
-                      <Link key={link.href} href={link.href} onClick={closeSheet} className={cn(
-                        'flex w-full items-center py-2 text-base font-medium rounded-md px-3',
-                        pathname === link.href ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-                      )}>
-                          {link.label}
-                      </Link>
-                  ))}
+                <nav className="p-4 flex-grow">
+                  <div className='grid gap-1'>
+                    {navLinks.filter(l => !l.isDropdown).map(link => (
+                        <Link key={link.href} href={link.href} onClick={closeSheet} className={cn(
+                          'flex w-full items-center py-2 text-base font-medium rounded-md px-3',
+                          pathname === link.href ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                        )}>
+                            {link.label}
+                        </Link>
+                    ))}
+                  </div>
+
+                  <Separator className='my-4'/>
+
+                  <div>
+                     <p className='px-3 text-sm font-semibold text-muted-foreground mb-2'>Outils IA</p>
+                     <div className='grid gap-1'>
+                      {navLinks.find(l => l.isDropdown)?.subLinks?.map(link => (
+                          <Link key={link.href} href={link.href} onClick={closeSheet} className={cn(
+                            'flex w-full items-center py-2 text-base font-medium rounded-md px-3',
+                            pathname === link.href ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                          )}>
+                              {link.label}
+                          </Link>
+                      ))}
+                    </div>
+                  </div>
+
                   {user && (
                     <>
-                      <Separator className="my-2" />
-                      <Link href="/admin" onClick={closeSheet} className={cn(
-                        'flex w-full items-center py-2 text-base font-medium rounded-md px-3',
-                        pathname === '/admin' ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-                      )}>
-                          Admin
-                      </Link>
+                      <Separator className="my-4" />
+                       <p className='px-3 text-sm font-semibold text-muted-foreground mb-2'>Administration</p>
+                       <div className='grid gap-1'>
+                          <Link href="/admin" onClick={closeSheet} className={cn(
+                            'flex w-full items-center py-2 text-base font-medium rounded-md px-3',
+                            pathname === '/admin' ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                          )}>
+                              Admin
+                          </Link>
+                      </div>
                     </>
                   )}
                 </nav>
