@@ -72,14 +72,14 @@ export default function AccountPage() {
                 </CardHeader>
                 <CardContent className="space-y-8">
                     {/* Profile Picture Section */}
-                    <div className="flex items-center gap-6">
+                    <div className="flex flex-col sm:flex-row items-center gap-6">
                         <Avatar className="h-24 w-24">
                             <AvatarImage src={user.avatar} alt="User avatar" />
                             <AvatarFallback>
                                 <User className="h-12 w-12" />
                             </AvatarFallback>
                         </Avatar>
-                        <div className="flex flex-col gap-2">
+                        <div className="flex flex-col gap-2 w-full sm:w-auto">
                             <Label htmlFor="picture">Photo de profil</Label>
                             <Input id="picture" type="file" className="max-w-xs" />
                             <p className="text-sm text-muted-foreground">PNG, JPG, GIF jusqu'à 5Mo.</p>
@@ -210,7 +210,7 @@ export default function AccountPage() {
                     </div>
                     
                     <div className="flex justify-end pt-4">
-                        <Button size="lg" type="submit" disabled={isSubmitting || !isDirty}>
+                        <Button size="lg" type="submit" disabled={isSubmitting || !isDirty} className="w-full sm:w-auto">
                             {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                             Sauvegarder les modifications
                         </Button>
