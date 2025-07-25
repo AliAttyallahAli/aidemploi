@@ -146,8 +146,8 @@ export function Header() {
               <div className="flex flex-col h-full">
                 {user && (
                     <div className="p-4 border-b">
-                        <Link href="/account" onClick={closeSheet} className="flex items-center gap-4">
-                            <Avatar className="h-12 w-12">
+                        <Link href="/account" onClick={closeSheet} className="flex items-center gap-3">
+                            <Avatar className="h-10 w-10">
                                 <AvatarImage src={user.avatar} alt={`${user.firstname} ${user.lastname}`} />
                                 <AvatarFallback>{user.firstname.charAt(0)}{user.lastname.charAt(0)}</AvatarFallback>
                             </Avatar>
@@ -158,11 +158,11 @@ export function Header() {
                         </Link>
                     </div>
                 )}
-                <nav className="grid gap-2 p-4 flex-grow">
+                <nav className="grid gap-1 p-4 flex-grow">
                   {mobileNavLinks.map(link => (
                       <Link key={link.href} href={link.href} onClick={closeSheet} className={cn(
-                        'flex w-full items-center py-2 text-lg font-semibold',
-                        pathname === link.href ? 'text-primary' : 'text-muted-foreground'
+                        'flex w-full items-center py-2 text-base font-medium rounded-md px-3',
+                        pathname === link.href ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
                       )}>
                           {link.label}
                       </Link>
@@ -171,8 +171,8 @@ export function Header() {
                     <>
                       <Separator className="my-2" />
                       <Link href="/admin" onClick={closeSheet} className={cn(
-                        'flex w-full items-center py-2 text-lg font-semibold',
-                        pathname === '/admin' ? 'text-primary' : 'text-muted-foreground'
+                        'flex w-full items-center py-2 text-base font-medium rounded-md px-3',
+                        pathname === '/admin' ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
                       )}>
                           Admin
                       </Link>
