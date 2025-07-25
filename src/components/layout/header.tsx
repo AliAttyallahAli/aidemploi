@@ -1,8 +1,9 @@
+
 'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Leaf, ChevronDown, User } from 'lucide-react';
+import { Menu, Leaf, ChevronDown } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import {
@@ -14,6 +15,8 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useUser } from '@/context/user-context';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { useState } from 'react';
+import { AuthDialog } from './auth-dialog';
 
 const navLinks = [
   { href: '/jobs', label: 'Emplois' },
@@ -32,7 +35,8 @@ const navLinks = [
 
 export function Header() {
   const pathname = usePathname();
-  const { user, login, logout } = useUser();
+  const { user, logout } = useUser();
+  const [authDialogOpen, setAuthDialogOpen] = useState(false);
 
   const renderNavLinks = () => (
     navLinks.map((link) => (
@@ -78,6 +82,7 @@ export function Header() {
   );
 
   return (
+    <>
     <header className="sticky top-0 z-50 w-full border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <Link href="/" className="flex items-center gap-2">
@@ -112,8 +117,8 @@ export function Header() {
             </DropdownMenu>
           ) : (
             <>
-              <Button variant="outline" onClick={login}>Se Connecter</Button>
-              <Button onClick={login}>S'inscrire</Button>
+              <Button variant="outline" onClick={() => setAuthDialogOpen(true)}>Se Connecter</Button>
+              <Button onClick={() => setAuthDialogOpen(true)}>S'inscrire</Button>
             </>
           )}
         </div>
@@ -144,8 +149,8 @@ export function Header() {
                       </>
                     ) : (
                       <>
-                        <Button variant="outline" onClick={login} className="w-full">Se Connecter</Button>
-                        <Button onClick={login} className="w-full">S'inscrire</Button>
+                        <Button variant="outline" onClick={() => setAuthDialogOpen(true)} className="w-full">Se Connecter</Button>
+                        <Button onClick={() => setAuthDialogOpen(true)} className="w-full">S'inscrire</Button>
                       </>
                     )}
                 </div>
@@ -155,5 +160,7 @@ export function Header() {
         </div>
       </div>
     </header>
+    <AuthDialog open={authDialogOpen} onOpenChange={setAuthDialogOpen} />
+    </>
   );
 }
