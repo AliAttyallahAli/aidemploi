@@ -37,6 +37,8 @@ export function Header() {
   const pathname = usePathname();
   const { user, logout } = useUser();
   const [authDialogOpen, setAuthDialogOpen] = useState(false);
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+
 
   const renderNavLinks = () => (
     navLinks.map((link) => (
@@ -81,6 +83,8 @@ export function Header() {
     link.isDropdown && link.subLinks ? link.subLinks : { href: link.href!, label: link.label }
   );
 
+  const closeSheet = () => setIsSheetOpen(false);
+
   return (
     <>
     <header className="sticky top-0 z-50 w-full border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60">
@@ -123,7 +127,7 @@ export function Header() {
           )}
         </div>
         <div className="md:hidden">
-          <Sheet>
+          <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
                 <Menu className="h-6 w-6" />
@@ -134,7 +138,7 @@ export function Header() {
               <SheetTitle className="sr-only">Menu</SheetTitle>
               <nav className="grid gap-4 p-4">
                 {mobileNavLinks.map(link => (
-                    <Link key={link.href} href={link.href} className={cn(
+                    <Link key={link.href} href={link.href} onClick={closeSheet} className={cn(
                       'flex w-full items-center py-2 text-lg font-semibold',
                       pathname === link.href ? 'text-primary' : 'text-muted-foreground'
                     )}>
@@ -144,13 +148,13 @@ export function Header() {
                 <div className="mt-4 flex flex-col gap-2">
                     {user ? (
                       <>
-                        <Button variant="outline" asChild><Link href="/account" className="w-full">Mon Profil</Link></Button>
-                        <Button onClick={logout} className="w-full">Se déconnecter</Button>
+                        <Button variant="outline" asChild onClick={closeSheet}><Link href="/account" className="w-full">Mon Profil</Link></Button>
+                        <Button onClick={() => { logout(); closeSheet(); }} className="w-full">Se déconnecter</Button>
                       </>
                     ) : (
                       <>
-                        <Button variant="outline" onClick={() => setAuthDialogOpen(true)} className="w-full">Se Connecter</Button>
-                        <Button onClick={() => setAuthDialogOpen(true)} className="w-full">S'inscrire</Button>
+                        <Button variant="outline" onClick={() => { setAuthDialogOpen(true); closeSheet(); }} className="w-full">Se Connecter</Button>
+                        <Button onClick={() => { setAuthDialogOpen(true); closeSheet(); }} className="w-full">S'inscrire</Button>
                       </>
                     )}
                 </div>
