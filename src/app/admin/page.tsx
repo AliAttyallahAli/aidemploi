@@ -28,7 +28,7 @@ export default function AdminPage() {
                 description="Gérez les utilisateurs, les offres, les formations et surveillez l'activité de la plateforme."
             />
             <div className="container mx-auto px-4 py-12 md:px-6">
-                <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {stats.map(stat => (
                          <Card key={stat.label}>
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -49,34 +49,41 @@ export default function AdminPage() {
                             <CardTitle>Utilisateurs Récents</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Nom</TableHead>
-                                        <TableHead>Email</TableHead>
-                                        <TableHead>Statut</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {recentUsers.map(user => (
-                                        <TableRow key={user.email}>
-                                            <TableCell className="font-medium flex items-center gap-3">
-                                                 <Avatar className="h-8 w-8">
-                                                    <AvatarImage src={user.avatar} alt={user.name} />
-                                                    <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                                                </Avatar>
-                                                {user.name}
-                                            </TableCell>
-                                            <TableCell>{user.email}</TableCell>
-                                            <TableCell>
-                                                <Badge variant={user.status === 'Actif' ? 'default' : user.status === 'En attente' ? 'secondary' : 'destructive'}>
-                                                    {user.status}
-                                                </Badge>
-                                            </TableCell>
+                            <div className="overflow-x-auto">
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[40%] sm:w-auto">Nom</TableHead>
+                                            <TableHead className="hidden sm:table-cell">Email</TableHead>
+                                            <TableHead>Statut</TableHead>
                                         </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {recentUsers.map(user => (
+                                            <TableRow key={user.email}>
+                                                <TableCell className="font-medium">
+                                                    <div className="flex items-center gap-3">
+                                                        <Avatar className="h-8 w-8">
+                                                            <AvatarImage src={user.avatar} alt={user.name} />
+                                                            <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                                                        </Avatar>
+                                                        <div>
+                                                            <div className="font-bold">{user.name}</div>
+                                                            <div className="text-sm text-muted-foreground sm:hidden">{user.email}</div>
+                                                        </div>
+                                                    </div>
+                                                </TableCell>
+                                                <TableCell className="hidden sm:table-cell">{user.email}</TableCell>
+                                                <TableCell>
+                                                    <Badge variant={user.status === 'Actif' ? 'default' : user.status === 'En attente' ? 'secondary' : 'destructive'}>
+                                                        {user.status}
+                                                    </Badge>
+                                                </TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
                         </CardContent>
                     </Card>
                 </section>
