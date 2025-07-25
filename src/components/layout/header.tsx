@@ -1,0 +1,119 @@
+'use client';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Menu, Leaf, ChevronDown } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { cn } from '@/lib/utils';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
+const navLinks = [
+  { href: '/jobs', label: 'Emplois' },
+  { href: '/training', label: 'Formations' },
+  { href: '/micro-finance', label: 'Micro-finance' },
+  {
+    label: 'Outils IA',
+    isDropdown: true,
+    subLinks: [
+      { href: '/tools/resume-feedback', label: 'Analyse de CV' },
+      { href: '/tools/recommendations', label: 'Recommandations' },
+    ],
+  },
+  { href: '/about', label: 'À propos' },
+];
+
+export function Header() {
+  const pathname = usePathname();
+
+  const renderNavLinks = () => (
+    navLinks.map((link) => (
+      link.isDropdown ? (
+        <DropdownMenu key={link.label}>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className={cn(
+                'flex items-center gap-1 text-sm font-medium',
+                link.subLinks?.some(sub => pathname.startsWith(sub.href)) ? 'text-foreground' : 'text-muted-foreground',
+                'hover:text-foreground'
+            )}>
+              {link.label}
+              <ChevronDown className="h-4 w-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            {link.subLinks?.map(subLink => (
+              <DropdownMenuItem key={subLink.href} asChild>
+                <Link href={subLink.href}>{subLink.label}</Link>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : (
+        <Link key={link.href} href={link.href!} passHref>
+          <Button
+            variant="ghost"
+            className={cn(
+              'text-sm font-medium',
+              pathname === link.href ? 'text-foreground' : 'text-muted-foreground',
+              'hover:text-foreground'
+            )}
+          >
+            {link.label}
+          </Button>
+        </Link>
+      )
+    ))
+  );
+  
+  const mobileNavLinks = navLinks.flatMap(link => 
+    link.isDropdown && link.subLinks ? link.subLinks : { href: link.href!, label: link.label }
+  );
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
+        <Link href="/" className="flex items-center gap-2">
+          <Leaf className="h-8 w-8 text-primary" />
+          <span className="font-headline text-xl font-bold text-primary">AIDEEMPLOI Connect</span>
+        </Link>
+        <nav className="hidden items-center gap-1 md:flex">
+          {renderNavLinks()}
+        </nav>
+        <div className="hidden items-center gap-2 md:flex">
+          <Button variant="outline" asChild><Link href="/account">Se Connecter</Link></Button>
+          <Button asChild><Link href="/account">S'inscrire</Link></Button>
+        </div>
+        <div className="md:hidden">
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu className="h-6 w-6" />
+                <span className="sr-only">Ouvrir le menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right">
+              <nav className="grid gap-4 p-4">
+                {mobileNavLinks.map(link => (
+                    <Link key={link.href} href={link.href} className={cn(
+                      'flex w-full items-center py-2 text-lg font-semibold',
+                      pathname === link.href ? 'text-primary' : 'text-muted-foreground'
+                    )}>
+                        {link.label}
+                    </Link>
+                ))}
+                <div className="mt-4 flex flex-col gap-2">
+                    <Button variant="outline" asChild><Link href="/account" className="w-full">Se Connecter</Link></Button>
+                    <Button asChild><Link href="/account" className="w-full">S'inscrire</Link></Button>
+                </div>
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}
