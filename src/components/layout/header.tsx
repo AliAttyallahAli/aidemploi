@@ -2,7 +2,7 @@
 'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Leaf, ChevronDown } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -17,6 +17,7 @@ import { useUser } from '@/context/user-context';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { useState } from 'react';
 import { AuthDialog } from './auth-dialog';
+import { Separator } from '../ui/separator';
 
 const navLinks = [
   { href: '/jobs', label: 'Emplois' },
@@ -102,7 +103,7 @@ export function Header() {
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="flex items-center gap-2">
                      <Avatar className="h-8 w-8">
-                        <AvatarImage src={user.avatar} alt={user.firstname} />
+                        <AvatarImage src={user.avatar} alt={`${user.firstname} ${user.lastname}`} />
                         <AvatarFallback>{user.firstname.charAt(0)}{user.lastname.charAt(0)}</AvatarFallback>
                     </Avatar>
                     <span>{user.firstname} {user.lastname}</span>
@@ -138,31 +139,57 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right">
-              <SheetTitle className="sr-only">Menu</SheetTitle>
-              <nav className="grid gap-4 p-4">
-                {mobileNavLinks.map(link => (
-                    <Link key={link.href} href={link.href} onClick={closeSheet} className={cn(
-                      'flex w-full items-center py-2 text-lg font-semibold',
-                      pathname === link.href ? 'text-primary' : 'text-muted-foreground'
-                    )}>
-                        {link.label}
-                    </Link>
-                ))}
-                <div className="mt-4 flex flex-col gap-2">
+              <SheetHeader>
+                <SheetTitle className="sr-only">Menu</SheetTitle>
+                <SheetDescription className="sr-only">Navigation principale</SheetDescription>
+              </SheetHeader>
+              <div className="flex flex-col h-full">
+                {user && (
+                    <div className="p-4 border-b">
+                        <Link href="/account" onClick={closeSheet} className="flex items-center gap-4">
+                            <Avatar className="h-12 w-12">
+                                <AvatarImage src={user.avatar} alt={`${user.firstname} ${user.lastname}`} />
+                                <AvatarFallback>{user.firstname.charAt(0)}{user.lastname.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div>
+                                <p className="font-semibold">{user.firstname} {user.lastname}</p>
+                                <p className="text-sm text-muted-foreground">Voir le profil</p>
+                            </div>
+                        </Link>
+                    </div>
+                )}
+                <nav className="grid gap-2 p-4 flex-grow">
+                  {mobileNavLinks.map(link => (
+                      <Link key={link.href} href={link.href} onClick={closeSheet} className={cn(
+                        'flex w-full items-center py-2 text-lg font-semibold',
+                        pathname === link.href ? 'text-primary' : 'text-muted-foreground'
+                      )}>
+                          {link.label}
+                      </Link>
+                  ))}
+                  {user && (
+                    <>
+                      <Separator className="my-2" />
+                      <Link href="/admin" onClick={closeSheet} className={cn(
+                        'flex w-full items-center py-2 text-lg font-semibold',
+                        pathname === '/admin' ? 'text-primary' : 'text-muted-foreground'
+                      )}>
+                          Admin
+                      </Link>
+                    </>
+                  )}
+                </nav>
+                <div className="p-4 border-t mt-auto">
                     {user ? (
-                      <>
-                        <Button variant="outline" asChild onClick={closeSheet}><Link href="/account" className="w-full">Mon Profil</Link></Button>
-                        <Button variant="outline" asChild onClick={closeSheet}><Link href="/admin" className="w-full">Admin</Link></Button>
                         <Button onClick={() => { logout(); closeSheet(); }} className="w-full">Se déconnecter</Button>
-                      </>
                     ) : (
-                      <>
+                      <div className="grid grid-cols-2 gap-2">
                         <Button variant="outline" onClick={() => { setAuthDialogOpen(true); closeSheet(); }} className="w-full">Se Connecter</Button>
                         <Button onClick={() => { setAuthDialogOpen(true); closeSheet(); }} className="w-full">S'inscrire</Button>
-                      </>
+                      </div>
                     )}
                 </div>
-              </nav>
+              </div>
             </SheetContent>
           </Sheet>
         </div>
