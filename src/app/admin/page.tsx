@@ -1,0 +1,86 @@
+import { PageHeader } from "@/components/page-header";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Activity, Users, Briefcase, GraduationCap } from "lucide-react";
+
+const stats = [
+    { label: "Utilisateurs Actifs", value: "1,250", icon: Users },
+    { label: "Offres d'emploi", value: "340", icon: Briefcase },
+    { label: "Formations", value: "58", icon: GraduationCap },
+    { label: "Activité Récente", value: "+12%", icon: Activity, change: "+2% vs hier" },
+]
+
+const recentUsers = [
+    { name: "Moussa Diop", email: "moussa.d@example.com", status: "Actif", avatar: "https://placehold.co/40x40.png" },
+    { name: "Awa Gueye", email: "awa.g@example.com", status: "En attente", avatar: "https://placehold.co/40x40.png" },
+    { name: "Ibrahim Fall", email: "ibrahim.f@example.com", status: "Actif", avatar: "https://placehold.co/40x40.png" },
+    { name: "Khadija Ndiaye", email: "khadija.n@example.com", status: "Banni", avatar: "https://placehold.co/40x40.png" },
+    { name: "Abdoulaye Sow", email: "abdoulaye.s@example.com", status: "Actif", avatar: "https://placehold.co/40x40.png" },
+]
+
+export default function AdminPage() {
+    return (
+        <>
+            <PageHeader 
+                title="Tableau de Bord Administrateur"
+                description="Gérez les utilisateurs, les offres, les formations et surveillez l'activité de la plateforme."
+            />
+            <div className="container mx-auto px-4 py-12 md:px-6">
+                <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {stats.map(stat => (
+                         <Card key={stat.label}>
+                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                <CardTitle className="text-sm font-medium">{stat.label}</CardTitle>
+                                <stat.icon className="h-4 w-4 text-muted-foreground" />
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-2xl font-bold">{stat.value}</div>
+                                {stat.change && <p className="text-xs text-muted-foreground">{stat.change}</p>}
+                            </CardContent>
+                        </Card>
+                    ))}
+                </section>
+
+                <section className="mt-12">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Utilisateurs Récents</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Nom</TableHead>
+                                        <TableHead>Email</TableHead>
+                                        <TableHead>Statut</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {recentUsers.map(user => (
+                                        <TableRow key={user.email}>
+                                            <TableCell className="font-medium flex items-center gap-3">
+                                                 <Avatar className="h-8 w-8">
+                                                    <AvatarImage src={user.avatar} alt={user.name} />
+                                                    <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                                                </Avatar>
+                                                {user.name}
+                                            </TableCell>
+                                            <TableCell>{user.email}</TableCell>
+                                            <TableCell>
+                                                <Badge variant={user.status === 'Actif' ? 'default' : user.status === 'En attente' ? 'secondary' : 'destructive'}>
+                                                    {user.status}
+                                                </Badge>
+                                            </TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                </section>
+            </div>
+        </>
+    )
+}

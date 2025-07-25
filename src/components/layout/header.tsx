@@ -113,6 +113,9 @@ export function Header() {
                   <DropdownMenuItem asChild>
                     <Link href="/account">Mon Profil</Link>
                   </DropdownMenuItem>
+                   <DropdownMenuItem asChild>
+                    <Link href="/admin">Admin</Link>
+                  </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={logout}>
                     Se déconnecter
@@ -149,6 +152,7 @@ export function Header() {
                     {user ? (
                       <>
                         <Button variant="outline" asChild onClick={closeSheet}><Link href="/account" className="w-full">Mon Profil</Link></Button>
+                        <Button variant="outline" asChild onClick={closeSheet}><Link href="/admin" className="w-full">Admin</Link></Button>
                         <Button onClick={() => { logout(); closeSheet(); }} className="w-full">Se déconnecter</Button>
                       </>
                     ) : (
