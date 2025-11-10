@@ -1,9 +1,12 @@
+'use client';
+
 import { PageHeader } from "@/components/page-header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Activity, Users, Briefcase, GraduationCap } from "lucide-react";
+import { useUser } from "@/context/user-context";
+import { Activity, Users, Briefcase, GraduationCap, Loader2 } from "lucide-react";
 
 const stats = [
     { label: "Utilisateurs Actifs", value: "1,250", icon: Users },
@@ -21,6 +24,35 @@ const recentUsers = [
 ]
 
 export default function AdminPage() {
+    const { user, loading } = useUser();
+
+    if (loading) {
+        return (
+            <div className="container mx-auto px-4 py-12 md:px-6 flex justify-center items-center h-[50vh]">
+                <Loader2 className="h-12 w-12 animate-spin text-primary" />
+            </div>
+        )
+    }
+
+    if (!user || user.role !== 'admin') {
+         return (
+            <>
+                <PageHeader title="Accès non autorisé" description="Vous devez être un administrateur pour accéder à cette page." />
+                <div className="container mx-auto px-4 py-12 md:px-6 text-center">
+                    <Card className="max-w-md mx-auto">
+                        <CardHeader>
+                            <CardTitle>Accès non autorisé</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p>Cette page est réservée aux administrateurs.</p>
+                        </CardContent>
+                    </Card>
+                </div>
+            </>
+        )
+    }
+
+
     return (
         <>
             <PageHeader 

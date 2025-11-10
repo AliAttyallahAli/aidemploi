@@ -7,6 +7,7 @@ export interface UserProfile {
     firstname: string;
     lastname: string;
     avatar: string;
+    role: 'admin' | 'client';
     birthdate?: Date;
     birthplace?: string;
     bio?: string;
@@ -52,6 +53,7 @@ const mockUser: UserProfile = {
   firstname: 'Amina',
   lastname: 'Diallo',
   avatar: 'https://placehold.co/100x100.png',
+  role: 'admin',
   birthdate: new Date('1995-08-12'),
   birthplace: 'Dakar',
   bio: 'Passionnée par les nouvelles technologies et l\'entrepreneuriat social.',

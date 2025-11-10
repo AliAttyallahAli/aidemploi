@@ -112,11 +112,13 @@ export function Header() {
                       <User /> Mon Profil
                     </Link>
                   </DropdownMenuItem>
-                   <DropdownMenuItem asChild>
-                    <Link href="/admin" className="flex items-center gap-2">
-                      <Shield /> Espace Admin
-                    </Link>
-                  </DropdownMenuItem>
+                   {user.role === 'admin' && (
+                    <DropdownMenuItem asChild>
+                        <Link href="/admin" className="flex items-center gap-2">
+                        <Shield /> Espace Admin
+                        </Link>
+                    </DropdownMenuItem>
+                    )}
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={logout}>
                     Se déconnecter
@@ -201,12 +203,14 @@ export function Header() {
                           )}>
                               Mon Profil
                           </Link>
-                          <Link href="/admin" onClick={closeSheet} className={cn(
-                            'flex w-full items-center py-2 text-base font-medium rounded-md px-3',
-                            pathname === '/admin' ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-                          )}>
-                              Espace Admin
-                          </Link>
+                           {user.role === 'admin' && (
+                            <Link href="/admin" onClick={closeSheet} className={cn(
+                                'flex w-full items-center py-2 text-base font-medium rounded-md px-3',
+                                pathname === '/admin' ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                            )}>
+                                Espace Admin
+                            </Link>
+                          )}
                       </div>
                     </>
                   )}
