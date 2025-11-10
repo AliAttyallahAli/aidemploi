@@ -5,51 +5,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Briefcase, MapPin, Building, ArrowRight } from "lucide-react";
 import Link from "next/link";
-
-const jobListings = [
-  {
-    title: "Développeur Web Full-Stack",
-    company: "Tech Solutions Inc.",
-    location: "Dakar, Sénégal",
-    type: "Temps plein",
-    description: "Rejoignez notre équipe dynamique pour construire des applications web innovantes."
-  },
-  {
-    title: "Comptable Senior",
-    company: "Finance Pro",
-    location: "Thiès, Sénégal",
-    type: "Temps plein",
-    description: "Gérez la comptabilité de nos clients grands comptes et participez à la croissance de l'entreprise."
-  },
-  {
-    title: "Assistant Marketing Digital",
-    company: "Creative Agency",
-    location: "Télétravail",
-    type: "Stage",
-    description: "Participez à la création et au déploiement de campagnes marketing pour des marques internationales."
-  },
-  {
-    title: "Chef de projet BTP",
-    company: "BatiPlus",
-    location: "Saint-Louis, Sénégal",
-    type: "CDI",
-    description: "Supervisez des chantiers de construction d'envergure et gérez les équipes sur le terrain."
-  },
-  {
-    title: "Infirmier / Infirmière",
-    company: "Clinique La Sagesse",
-    location: "Dakar, Sénégal",
-    type: "Temps plein",
-    description: " prodiguer des soins infirmiers de qualité aux patients dans un environnement bienveillant."
-  },
-  {
-    title: "Commercial Terrain",
-    company: "Distrib Express",
-    location: "Mbour, Sénégal",
-    type: "CDI",
-    description: "Développez notre portefeuille client dans la région de Mbour et atteignez vos objectifs de vente."
-  },
-];
+import { jobListings } from "./data";
+import Image from "next/image";
 
 export default function JobsPage() {
   return (
@@ -79,13 +36,18 @@ export default function JobsPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {jobListings.map((job, index) => (
-            <Card key={index} className="flex flex-col hover:shadow-xl transition-shadow duration-300">
+          {jobListings.map((job) => (
+            <Card key={job.id} className="flex flex-col hover:shadow-xl transition-shadow duration-300">
               <CardHeader>
-                <CardTitle className="font-headline text-xl">{job.title}</CardTitle>
-                <CardDescription className="pt-2 flex items-center gap-2 text-muted-foreground">
-                  <Building className="h-4 w-4" /> {job.company}
-                </CardDescription>
+                <div className="flex items-start gap-4">
+                    <Image src={job.company_logo} alt={`${job.company} logo`} width={48} height={48} className="rounded-lg border p-1" />
+                    <div>
+                        <CardTitle className="font-headline text-xl">{job.title}</CardTitle>
+                        <CardDescription className="pt-2 flex items-center gap-2 text-muted-foreground">
+                          <Building className="h-4 w-4" /> {job.company}
+                        </CardDescription>
+                    </div>
+                </div>
               </CardHeader>
               <CardContent className="flex-grow space-y-2">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -94,11 +56,11 @@ export default function JobsPage() {
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Briefcase className="h-4 w-4" /> {job.type}
                 </div>
-                <p className="pt-2 text-sm">{job.description}</p>
+                <p className="pt-2 text-sm line-clamp-2">{job.description}</p>
               </CardContent>
               <CardFooter>
                 <Button asChild className="w-full">
-                  <Link href="#">Voir l'offre <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                  <Link href={`/jobs/${job.id}`}>Voir l'offre <ArrowRight className="ml-2 h-4 w-4" /></Link>
                 </Button>
               </CardFooter>
             </Card>
