@@ -9,7 +9,7 @@ export default function Home() {
     <div>
       <section className="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center text-white">
         <Image 
-          src="https://placehold.co/1920x1080.png" 
+          src="/images/hero-background.jpg" 
           alt="Happy diverse people working together"
           fill={true}
           style={{objectFit: "cover"}}

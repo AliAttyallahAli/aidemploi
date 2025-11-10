@@ -52,7 +52,7 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 const mockUser: UserProfile = {
   firstname: 'Amina',
   lastname: 'Diallo',
-  avatar: 'https://placehold.co/100x100.png',
+  avatar: '/images/avatars/user-avatar.png',
   role: 'admin',
   birthdate: new Date('1995-08-12'),
   birthplace: 'Dakar',

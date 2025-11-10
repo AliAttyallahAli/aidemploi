@@ -72,8 +72,8 @@ export default function NewTrainingPage() {
                                 <Textarea id="longDescription" {...register('longDescription', { required: true })} rows={6} />
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="image">URL de l'image</Label>
-                                <Input id="image" {...register('image')} placeholder="https://placehold.co/600x400.png" />
+                                <Label htmlFor="image">Chemin de l'image</Label>
+                                <Input id="image" {...register('image')} placeholder="/images/training/image.jpg" />
                             </div>
                              <div className="space-y-2">
                                 <Label htmlFor="learnings">Objectifs (un par ligne)</Label>
@@ -95,8 +95,8 @@ export default function NewTrainingPage() {
                                         <Input id="instructor.bio" {...register('instructor.bio')} />
                                     </div>
                                     <div className="space-y-2">
-                                        <Label htmlFor="instructor.avatar">URL de l'avatar du formateur</Label>
-                                        <Input id="instructor.avatar" {...register('instructor.avatar')} placeholder="https://placehold.co/100x100.png" />
+                                        <Label htmlFor="instructor.avatar">Chemin de l'avatar du formateur</Label>
+                                        <Input id="instructor.avatar" {...register('instructor.avatar')} placeholder="/images/avatars/instructor.png" />
                                     </div>
                                 </div>
                             </fieldset>

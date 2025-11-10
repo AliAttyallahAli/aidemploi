@@ -94,8 +94,8 @@ export default function NewJobPage() {
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <Label htmlFor="company_logo">URL du logo de l'entreprise</Label>
-                                    <Input id="company_logo" {...register('company_logo')} placeholder="https://placehold.co/100x100.png" />
+                                    <Label htmlFor="company_logo">Chemin du logo de l'entreprise</Label>
+                                    <Input id="company_logo" {...register('company_logo')} placeholder="/images/company-logos/logo.png" />
                                 </div>
                             </div>
                             <div className="space-y-2">

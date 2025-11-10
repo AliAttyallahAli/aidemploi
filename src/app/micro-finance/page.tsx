@@ -75,7 +75,7 @@ export default function MicroFinancePage() {
 
           <div className="lg:col-span-2">
             <Card className="sticky top-24 shadow-lg">
-                <Image src="https://placehold.co/600x400.png" alt="Entrepreneur receiving a loan" width={600} height={400} className="rounded-t-lg object-cover w-full h-auto" data-ai-hint="small business" />
+                <Image src="/images/micro-finance.jpg" alt="Entrepreneur receiving a loan" width={600} height={400} className="rounded-t-lg object-cover w-full h-auto" data-ai-hint="small business" />
               <CardHeader>
                 <CardTitle className="font-headline text-2xl">Prêt à vous lancer ?</CardTitle>
               </CardHeader>

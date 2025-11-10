@@ -52,7 +52,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="rounded-lg overflow-hidden shadow-lg aspect-video">
-             <Image src="https://placehold.co/600x400.png" alt="Team members of ONG AIDEEMPLOI" width={600} height={400} className="w-full h-full object-cover" data-ai-hint="team meeting" />
+             <Image src="/images/about-team.png" alt="Team members of ONG AIDEEMPLOI" width={600} height={400} className="w-full h-full object-cover" data-ai-hint="team meeting" />
           </div>
         </section>
 

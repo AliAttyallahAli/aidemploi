@@ -19,11 +19,11 @@ const stats = [
 ]
 
 const recentUsers = [
-    { name: "Moussa Diop", email: "moussa.d@example.com", status: "Actif", avatar: "https://placehold.co/40x40.png" },
-    { name: "Awa Gueye", email: "awa.g@example.com", status: "En attente", avatar: "https://placehold.co/40x40.png" },
-    { name: "Ibrahim Fall", email: "ibrahim.f@example.com", status: "Actif", avatar: "https://placehold.co/40x40.png" },
-    { name: "Khadija Ndiaye", email: "khadija.n@example.com", status: "Banni", avatar: "https://placehold.co/40x40.png" },
-    { name: "Abdoulaye Sow", email: "abdoulaye.s@example.com", status: "Actif", avatar: "https://placehold.co/40x40.png" },
+    { name: "Moussa Diop", email: "moussa.d@example.com", status: "Actif", avatar: "/images/avatars/avatar-1.png" },
+    { name: "Awa Gueye", email: "awa.g@example.com", status: "En attente", avatar: "/images/avatars/avatar-2.png" },
+    { name: "Ibrahim Fall", email: "ibrahim.f@example.com", status: "Actif", avatar: "/images/avatars/avatar-3.png" },
+    { name: "Khadija Ndiaye", email: "khadija.n@example.com", status: "Banni", avatar: "/images/avatars/avatar-4.png" },
+    { name: "Abdoulaye Sow", email: "abdoulaye.s@example.com", status: "Actif", avatar: "/images/avatars/avatar-5.png" },
 ]
 
 export default function AdminPage() {
