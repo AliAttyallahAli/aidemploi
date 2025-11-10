@@ -62,10 +62,14 @@ export default function AdminPage() {
                 description="Gérez les utilisateurs, les offres, les formations et surveillez l'activité de la plateforme."
             />
             <div className="container mx-auto px-4 py-12 md:px-6">
-                <div className="flex justify-end mb-8">
+                <div className="flex justify-end mb-8 gap-4">
                      <Button>
                         <PlusCircle className="mr-2 h-4 w-4" />
                         Ajouter une offre
+                    </Button>
+                    <Button variant="secondary">
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        Ajouter une formation
                     </Button>
                 </div>
 
