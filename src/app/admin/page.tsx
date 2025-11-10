@@ -1,12 +1,14 @@
+
 'use client';
 
 import { PageHeader } from "@/components/page-header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useUser } from "@/context/user-context";
-import { Activity, Users, Briefcase, GraduationCap, Loader2 } from "lucide-react";
+import { Activity, Users, Briefcase, GraduationCap, Loader2, PlusCircle } from "lucide-react";
 
 const stats = [
     { label: "Utilisateurs Actifs", value: "1,250", icon: Users },
@@ -60,6 +62,13 @@ export default function AdminPage() {
                 description="Gérez les utilisateurs, les offres, les formations et surveillez l'activité de la plateforme."
             />
             <div className="container mx-auto px-4 py-12 md:px-6">
+                <div className="flex justify-end mb-8">
+                     <Button>
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        Ajouter une offre
+                    </Button>
+                </div>
+
                 <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {stats.map(stat => (
                          <Card key={stat.label}>
