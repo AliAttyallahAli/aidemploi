@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useUser } from "@/context/user-context";
 import { Activity, Users, Briefcase, GraduationCap, Loader2, PlusCircle } from "lucide-react";
+import Link from "next/link";
 
 const stats = [
     { label: "Utilisateurs Actifs", value: "1,250", icon: Users },
@@ -63,13 +64,17 @@ export default function AdminPage() {
             />
             <div className="container mx-auto px-4 py-12 md:px-6">
                 <div className="flex justify-end mb-8 gap-4">
-                     <Button>
-                        <PlusCircle className="mr-2 h-4 w-4" />
-                        Ajouter une offre
+                     <Button asChild>
+                        <Link href="/admin/jobs/new">
+                            <PlusCircle className="mr-2 h-4 w-4" />
+                            Ajouter une offre
+                        </Link>
                     </Button>
-                    <Button variant="secondary">
-                        <PlusCircle className="mr-2 h-4 w-4" />
-                        Ajouter une formation
+                    <Button asChild variant="secondary">
+                        <Link href="/admin/training/new">
+                            <PlusCircle className="mr-2 h-4 w-4" />
+                            Ajouter une formation
+                        </Link>
                     </Button>
                 </div>
 
