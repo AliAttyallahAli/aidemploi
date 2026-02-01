@@ -1,22 +1,43 @@
-import { trainingPrograms } from "../data";
+'use client';
+
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Clock, BarChart, Check, User, Calendar, BookOpen, Star, ArrowRight } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Clock, BarChart, Check, BookOpen, Star, ArrowRight, Loader2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useTrainings } from "@/hooks/use-trainings";
+import { useEffect, useState } from "react";
+import type { Training } from "../data";
 
 export default function TrainingDetailPage({ params }: { params: { id: string } }) {
-  const training = trainingPrograms.find((t) => t.id === params.id);
+  const { trainings, loading } = useTrainings();
+  const [training, setTraining] = useState<Training | undefined>(undefined);
+  const [relatedTrainings, setRelatedTrainings] = useState<Training[]>([]);
 
-  if (!training) {
-    notFound();
+  useEffect(() => {
+    if (!loading) {
+      const foundTraining = trainings.find((t) => t.id === params.id);
+      if (foundTraining) {
+        setTraining(foundTraining);
+        const related = trainings.filter(t => t.id !== foundTraining.id && t.category === foundTraining.category).slice(0, 2);
+        setRelatedTrainings(related);
+      } else {
+        notFound();
+      }
+    }
+  }, [loading, trainings, params.id]);
+
+  if (loading || !training) {
+    return (
+      <div className="container mx-auto px-4 py-12 md:px-6 flex justify-center items-center h-[80vh]">
+        <Loader2 className="h-16 w-16 animate-spin text-primary" />
+      </div>
+    )
   }
-
-  const relatedTrainings = trainingPrograms.filter(t => t.id !== training.id && t.category === training.category).slice(0, 2);
 
   return (
     <>

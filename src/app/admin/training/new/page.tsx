@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useForm } from 'react-hook-form';
@@ -12,23 +11,33 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 import type { Training } from '@/app/training/data';
 import { useRouter } from 'next/navigation';
+import { useTrainings } from '@/hooks/use-trainings';
 
-type TrainingFormValues = Omit<Training, 'id'>;
+// The form will handle learnings and prerequisites as single strings.
+type TrainingFormValues = Omit<Training, 'id' | 'learnings' | 'prerequisites'> & {
+    learnings: string;
+    prerequisites: string;
+};
+
 
 export default function NewTrainingPage() {
     const router = useRouter();
     const { toast } = useToast();
     const { register, handleSubmit, formState: { isSubmitting } } = useForm<TrainingFormValues>();
+    const { addTraining } = useTrainings();
 
     const onSubmit = (data: TrainingFormValues) => {
-        // In a real app, you would send this data to your backend
-        console.log('New training data:', data);
+        const newTraining: Omit<Training, 'id'> = {
+            ...data,
+            learnings: data.learnings.split('\n').filter(l => l.trim() !== ''),
+            prerequisites: data.prerequisites.split('\n').filter(p => p.trim() !== ''),
+        };
+        addTraining(newTraining);
         toast({
             title: 'Formation ajoutée',
             description: `La formation "${data.title}" a été créée avec succès.`,
         });
-        // Redirect back to admin dashboard
-        router.push('/admin');
+        router.push('/training');
     };
 
     return (

@@ -3,8 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Briefcase, GraduationCap, Banknote, Sparkles, FileText, Lightbulb, ArrowRight, Clock, BarChart } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { trainingPrograms } from './training/data';
-import { Badge } from '@/components/ui/badge';
+import { PopularTrainings } from '@/components/popular-trainings';
 
 export default function Home() {
   return (
@@ -104,34 +103,8 @@ export default function Home() {
               Découvrez les formations les plus prisées pour développer vos compétences.
             </p>
           </div>
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {trainingPrograms.slice(0, 3).map((program) => (
-              <Card key={program.id} className="flex flex-col hover:shadow-xl transition-shadow duration-300">
-                <CardHeader>
-                    <div className="relative h-48 w-full mb-4">
-                        <Image src={program.image} alt={program.title} fill style={{objectFit: 'cover'}} className="rounded-t-md" />
-                    </div>
-                    <Badge variant="secondary" className="w-fit">{program.category}</Badge>
-                    <CardTitle className="font-headline text-xl pt-2">{program.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                    <p className="text-sm text-muted-foreground line-clamp-3">{program.description}</p>
-                     <div className="mt-4 flex flex-col space-y-2 text-sm">
-                      <div className="flex items-center gap-2 text-muted-foreground">
-                        <Clock className="h-4 w-4 text-primary" /> Durée: {program.duration}
-                      </div>
-                      <div className="flex items-center gap-2 text-muted-foreground">
-                        <BarChart className="h-4 w-4 text-primary" /> Niveau: {program.level}
-                      </div>
-                    </div>
-                </CardContent>
-                <CardFooter>
-                    <Button asChild className="w-full">
-                      <Link href={`/training/${program.id}`}>Plus de détails <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                    </Button>
-                </CardFooter>
-              </Card>
-            ))}
+          <div className="mt-12">
+            <PopularTrainings />
           </div>
            <div className="mt-12 text-center">
                 <Button asChild size="lg" variant="outline">
