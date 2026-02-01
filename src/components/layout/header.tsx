@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Leaf, ChevronDown, User, Shield } from 'lucide-react';
+import { Menu, ChevronDown, User, Shield } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import {
@@ -18,6 +18,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { useState } from 'react';
 import { AuthDialog } from './auth-dialog';
 import { Separator } from '../ui/separator';
+import Image from 'next/image';
 
 const navLinks = [
   { href: '/jobs', label: 'Emplois' },
@@ -87,7 +88,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <Link href="/" className="flex items-center gap-2">
-          <Leaf className="h-8 w-8 text-primary" />
+          <Image src="/images/logo.png" alt="AIDEEMPLOI Connect Logo" width={32} height={32} />
           <span className="font-headline text-xl font-bold text-primary">AIDEEMPLOI Connect</span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex">
@@ -144,7 +145,7 @@ export function Header() {
               <SheetHeader className='p-4 border-b'>
                   <SheetTitle>
                     <Link href="/" onClick={closeSheet} className="flex items-center gap-2">
-                        <Leaf className="h-8 w-8 text-primary" />
+                        <Image src="/images/logo.png" alt="AIDEEMPLOI Connect Logo" width={32} height={32} />
                         <span className="font-headline text-xl font-bold text-primary">AIDEEMPLOI Connect</span>
                     </Link>
                   </SheetTitle>

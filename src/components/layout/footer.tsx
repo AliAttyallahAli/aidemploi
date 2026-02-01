@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Leaf } from 'lucide-react';
+import Image from 'next/image';
 
 export function Footer() {
   return (
@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           <div className="flex flex-col items-start gap-4 col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-2">
-              <Leaf className="h-8 w-8 text-primary" />
+              <Image src="/images/logo.png" alt="AIDEEMPLOI Connect Logo" width={32} height={32} />
               <span className="font-headline text-xl font-bold text-primary">AIDEEMPLOI Connect</span>
             </Link>
             <p className="text-sm">Votre partenaire pour l'emploi, la formation et le micro-crédit.</p>
