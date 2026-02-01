@@ -1,4 +1,6 @@
 
+import placeholderImages from '@/lib/placeholder-images.json';
+
 export type Job = {
     id: string;
     title: string;
@@ -33,7 +35,7 @@ export const jobListings: Job[] = [
         "Bonne compréhension des principes de conception d'API RESTful.",
         "Capacité à travailler en équipe dans un environnement agile."
     ],
-    company_logo: "/images/company-logos/tech-solutions.png",
+    company_logo: placeholderImages.companyLogos.techSolutions.src,
     company_description: "Tech Solutions Inc. est un leader de l'innovation technologique à Dakar, fournissant des solutions logicielles de pointe aux entreprises locales et internationales."
   },
   {
@@ -55,7 +57,7 @@ export const jobListings: Job[] = [
         "Maîtrise des normes comptables sénégalaises (SYSCOHADA).",
         "Excellentes capacités d'analyse et de communication."
     ],
-    company_logo: "/images/company-logos/finance-pro.png",
+    company_logo: placeholderImages.companyLogos.financePro.src,
     company_description: "Finance Pro est un cabinet d'expertise comptable et de conseil réputé, accompagnant les PME et grandes entreprises de la région de Thiès."
   },
   {
@@ -77,7 +79,7 @@ export const jobListings: Job[] = [
         "Créativité, curiosité et forte appétence pour le digital.",
         "Une première expérience (stage, projet) en marketing digital est un plus."
     ],
-    company_logo: "/images/company-logos/creative-agency.png",
+    company_logo: placeholderImages.companyLogos.creativeAgency.src,
     company_description: "Creative Agency est une agence de communication digitale qui aide les marques à rayonner sur le web grâce à des stratégies créatives et performantes."
   },
   {
@@ -99,7 +101,7 @@ export const jobListings: Job[] = [
         "Compétences en management d'équipe et en gestion de projet.",
         "Rigueur, organisation et excellent relationnel."
     ],
-    company_logo: "/images/company-logos/batiplus.png",
+    company_logo: placeholderImages.companyLogos.batiPlus.src,
     company_description: "BatiPlus est une entreprise de construction majeure dans la région de Saint-Louis, spécialisée dans les projets résidentiels et commerciaux de grande ampleur."
   },
   {
@@ -121,7 +123,7 @@ export const jobListings: Job[] = [
         "Empathie, sens de l'écoute et professionnalisme.",
         "Capacité à travailler en équipe pluridisciplinaire."
     ],
-    company_logo: "/images/company-logos/clinique-sagesse.png",
+    company_logo: placeholderImages.companyLogos.cliniqueSagesse.src,
     company_description: "La Clinique La Sagesse est un établissement de santé privé de référence à Dakar, offrant une large gamme de spécialités médicales et chirurgicales."
   },
   {
@@ -143,7 +145,7 @@ export const jobListings: Job[] = [
         "Excellente connaissance de la région de Mbour.",
         "Dynamisme, sens de la négociation et orientation résultats."
     ],
-    company_logo: "/images/company-logos/distrib-express.png",
+    company_logo: placeholderImages.companyLogos.distribExpress.src,
     company_description: "Distrib Express est un acteur majeur de la distribution de produits alimentaires et de boissons dans la petite côte sénégalaise."
   },
 ];

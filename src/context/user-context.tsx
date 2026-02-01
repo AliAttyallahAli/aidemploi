@@ -2,6 +2,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
+import placeholderImages from '@/lib/placeholder-images.json';
 
 export interface UserProfile {
     firstname: string;
@@ -52,7 +53,7 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 const mockUser: UserProfile = {
   firstname: 'Amina',
   lastname: 'Diallo',
-  avatar: '/images/avatars/user-avatar.png',
+  avatar: placeholderImages.avatars.user.src,
   role: 'admin',
   birthdate: new Date('1995-08-12'),
   birthplace: 'Dakar',

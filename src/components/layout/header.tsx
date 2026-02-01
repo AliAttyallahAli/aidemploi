@@ -19,6 +19,7 @@ import { useState } from 'react';
 import { AuthDialog } from './auth-dialog';
 import { Separator } from '../ui/separator';
 import Image from 'next/image';
+import placeholderImages from '@/lib/placeholder-images.json';
 
 const navLinks = [
   { href: '/jobs', label: 'Emplois' },
@@ -88,7 +89,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <Link href="/" className="flex items-center gap-2">
-          <Image src="/images/logo.png" alt="AIDEEMPLOI Connect Logo" width={32} height={32} />
+          <Image src={placeholderImages.logo.src} alt="AIDEEMPLOI Connect Logo" width={placeholderImages.logo.width} height={placeholderImages.logo.height} />
           <span className="font-headline text-xl font-bold text-primary">AIDEEMPLOI Connect</span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex">
@@ -145,7 +146,7 @@ export function Header() {
               <SheetHeader className='p-4 border-b'>
                   <SheetTitle>
                     <Link href="/" onClick={closeSheet} className="flex items-center gap-2">
-                        <Image src="/images/logo.png" alt="AIDEEMPLOI Connect Logo" width={32} height={32} />
+                        <Image src={placeholderImages.logo.src} alt="AIDEEMPLOI Connect Logo" width={placeholderImages.logo.width} height={placeholderImages.logo.height} />
                         <span className="font-headline text-xl font-bold text-primary">AIDEEMPLOI Connect</span>
                     </Link>
                   </SheetTitle>

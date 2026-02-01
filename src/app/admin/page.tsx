@@ -10,6 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useUser } from "@/context/user-context";
 import { Activity, Users, Briefcase, GraduationCap, Loader2, PlusCircle } from "lucide-react";
 import Link from "next/link";
+import placeholderImages from '@/lib/placeholder-images.json';
 
 const stats = [
     { label: "Utilisateurs Actifs", value: "1,250", icon: Users },
@@ -19,11 +20,11 @@ const stats = [
 ]
 
 const recentUsers = [
-    { name: "Moussa Diop", email: "moussa.d@example.com", status: "Actif", avatar: "/images/avatars/avatar-1.png" },
-    { name: "Awa Gueye", email: "awa.g@example.com", status: "En attente", avatar: "/images/avatars/avatar-2.png" },
-    { name: "Ibrahim Fall", email: "ibrahim.f@example.com", status: "Actif", avatar: "/images/avatars/avatar-3.png" },
-    { name: "Khadija Ndiaye", email: "khadija.n@example.com", status: "Banni", avatar: "/images/avatars/avatar-4.png" },
-    { name: "Abdoulaye Sow", email: "abdoulaye.s@example.com", status: "Actif", avatar: "/images/avatars/avatar-5.png" },
+    { name: "Moussa Diop", email: "moussa.d@example.com", status: "Actif", avatar: placeholderImages.avatars.recentUser1.src },
+    { name: "Awa Gueye", email: "awa.g@example.com", status: "En attente", avatar: placeholderImages.avatars.recentUser2.src },
+    { name: "Ibrahim Fall", email: "ibrahim.f@example.com", status: "Actif", avatar: placeholderImages.avatars.recentUser3.src },
+    { name: "Khadija Ndiaye", email: "khadija.n@example.com", status: "Banni", avatar: placeholderImages.avatars.recentUser4.src },
+    { name: "Abdoulaye Sow", email: "abdoulaye.s@example.com", status: "Actif", avatar: placeholderImages.avatars.recentUser5.src },
 ]
 
 export default function AdminPage() {

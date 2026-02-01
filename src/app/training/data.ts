@@ -1,4 +1,6 @@
 
+import placeholderImages from '@/lib/placeholder-images.json';
+
 export type Training = {
     id: string;
     title: string;
@@ -26,11 +28,11 @@ export const trainingPrograms: Training[] = [
     level: "Avancé",
     description: "Maîtrisez les standards internationaux de la gestion de projet et préparez la certification PMP.",
     longDescription: "Ce programme intensif vous prépare à l'examen de certification PMP® du Project Management Institute. Vous approfondirez vos connaissances des processus, des domaines de connaissance et des bonnes pratiques de la gestion de projet, tout en développant vos compétences en leadership et en communication stratégique.",
-    image: "/images/training/management.jpg",
+    image: placeholderImages.trainingImages.management.src,
     instructor: {
       name: "Dr. Aïssatou Ndiaye",
       bio: "Consultante senior en gestion de projet avec plus de 15 ans d'expérience dans la conduite de projets internationaux. Certifiée PMP, PRINCE2 et Agile.",
-      avatar: "/images/avatars/instructor-1.png"
+      avatar: placeholderImages.avatars.instructor1.src
     },
     learnings: [
       "Maîtriser le PMBOK® Guide",
@@ -48,11 +50,11 @@ export const trainingPrograms: Training[] = [
     level: "Débutant",
     description: "Apprenez à créer des sites web et des applications mobiles de A à Z avec les technologies les plus demandées.",
     longDescription: "Partez de zéro et devenez un développeur full-stack. Ce bootcamp pratique vous enseignera les fondamentaux du développement front-end (HTML, CSS, JavaScript, React) et back-end (Node.js, Express, bases de données). Vous réaliserez plusieurs projets concrets, dont une application complète, pour construire votre portfolio.",
-    image: "/images/training/informatique.jpg",
+    image: placeholderImages.trainingImages.informatique.src,
     instructor: {
       name: "Alioune Sarr",
       bio: "Développeur full-stack passionné et formateur expérimenté. Spécialiste des écosystèmes JavaScript et des architectures modernes.",
-      avatar: "/images/avatars/instructor-2.png"
+      avatar: placeholderImages.avatars.instructor2.src
     },
     learnings: [
       "Créer des interfaces web interactives avec React",
@@ -71,11 +73,11 @@ export const trainingPrograms: Training[] = [
     level: "Intermédiaire",
     description: "Devenez un expert du marketing en ligne, des réseaux sociaux à la publicité payante.",
     longDescription: "Cette formation vous donne les clés pour construire et exécuter une stratégie de marketing digital efficace. Vous apprendrez à utiliser les réseaux sociaux pour engager une communauté, à créer des campagnes publicitaires rentables sur Google et Facebook, à optimiser le référencement de votre site (SEO) et à analyser vos performances.",
-    image: "/images/training/marketing.jpg",
+    image: placeholderImages.trainingImages.marketing.src,
     instructor: {
       name: "Fatima Cissé",
       bio: "Stratège en marketing digital avec 8 ans d'expérience en agence et chez l'annonceur. Experte en acquisition client et en branding.",
-      avatar: "/images/avatars/instructor-3.png"
+      avatar: placeholderImages.avatars.instructor3.src
     },
     learnings: [
       "Définir une stratégie de contenu pour les réseaux sociaux",
@@ -94,11 +96,11 @@ export const trainingPrograms: Training[] = [
     level: "Intermédiaire",
     description: "Approfondissez vos connaissances en comptabilité analytique, contrôle de gestion et fiscalité.",
     longDescription: "Destinée aux professionnels de la finance souhaitant évoluer, cette formation couvre les aspects avancés de la comptabilité SYSCOHADA, le contrôle de gestion, l'analyse financière et l'optimisation fiscale. Vous serez capable de produire des rapports financiers fiables et d'aider à la prise de décision stratégique.",
-    image: "/images/training/finance.jpg",
+    image: placeholderImages.trainingImages.finance.src,
     instructor: {
         name: "Mamadou Gueye",
         bio: "Expert-comptable diplômé, avec une longue expérience en audit et en direction financière de grandes entreprises.",
-        avatar: "/images/avatars/instructor-4.png"
+        avatar: placeholderImages.avatars.instructor4.src
     },
     learnings: [
         "Maîtriser les spécificités du système comptable OHADA",
@@ -116,11 +118,11 @@ export const trainingPrograms: Training[] = [
     level: "Débutant",
     description: "Acquérez les compétences essentielles pour lancer et piloter votre propre entreprise avec succès.",
     longDescription: "Ce programme intensif vous guide à travers toutes les étapes de la création d'entreprise : de l'idée au business plan, en passant par le statut juridique, les stratégies marketing et la recherche de financements. Vous terminerez la formation avec un plan d'action concret pour lancer votre projet.",
-    image: "/images/training/entrepreneuriat.jpg",
+    image: placeholderImages.trainingImages.entrepreneuriat.src,
     instructor: {
         name: "Coumba Diouf",
         bio: "Entrepreneure en série et coach pour startups. Elle a fondé deux entreprises à succès dans le secteur de la tech et des services.",
-        avatar: "/images/avatars/instructor-5.png"
+        avatar: placeholderImages.avatars.instructor5.src
     },
     learnings: [
         "Valider son idée et son marché",
@@ -139,11 +141,11 @@ export const trainingPrograms: Training[] = [
     level: "Tous niveaux",
     description: "Améliorez votre aisance en anglais dans un contexte professionnel pour booster votre carrière.",
     longDescription: "Que vous soyez débutant ou avancé, ce programme s'adapte à votre niveau pour vous rendre plus confiant en anglais professionnel. Vous travaillerez sur la communication orale et écrite : mener des réunions, négocier, rédiger des emails, présenter un projet. Des mises en situation réelles vous permettront de progresser rapidement.",
-    image: "/images/training/langues.jpg",
+    image: placeholderImages.trainingImages.langues.src,
     instructor: {
         name: "David Smith",
         bio: "Formateur en anglais langue étrangère (ESL) d'origine britannique, spécialisé dans l'anglais des affaires depuis plus de 10 ans.",
-        avatar: "/images/avatars/instructor-6.png"
+        avatar: placeholderImages.avatars.instructor6.src
     },
     learnings: [
         "Participer activement à une réunion en anglais",

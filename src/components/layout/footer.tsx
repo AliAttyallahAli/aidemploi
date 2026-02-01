@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import placeholderImages from '@/lib/placeholder-images.json';
 
 export function Footer() {
   return (
@@ -8,7 +9,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           <div className="flex flex-col items-start gap-4 col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-2">
-              <Image src="/images/logo.png" alt="AIDEEMPLOI Connect Logo" width={32} height={32} />
+              <Image src={placeholderImages.logo.src} alt="AIDEEMPLOI Connect Logo" width={placeholderImages.logo.width} height={placeholderImages.logo.height} />
               <span className="font-headline text-xl font-bold text-primary">AIDEEMPLOI Connect</span>
             </Link>
             <p className="text-sm">Votre partenaire pour l'emploi, la formation et le micro-crédit.</p>

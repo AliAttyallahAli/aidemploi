@@ -5,6 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { CheckCircle, FileText, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import placeholderImages from '@/lib/placeholder-images.json';
 
 const eligibilityCriteria = [
   "Être porteur d'un projet de création ou de développement d'entreprise.",
@@ -75,7 +76,7 @@ export default function MicroFinancePage() {
 
           <div className="lg:col-span-2">
             <Card className="sticky top-24 shadow-lg">
-                <Image src="/images/micro-finance.jpg" alt="Entrepreneur receiving a loan" width={600} height={400} className="rounded-t-lg object-cover w-full h-auto" data-ai-hint="small business" />
+                <Image src={placeholderImages.microFinance.src} alt="Entrepreneur receiving a loan" width={placeholderImages.microFinance.width} height={placeholderImages.microFinance.height} className="rounded-t-lg object-cover w-full h-auto" data-ai-hint={placeholderImages.microFinance.hint} />
               <CardHeader>
                 <CardTitle className="font-headline text-2xl">Prêt à vous lancer ?</CardTitle>
               </CardHeader>

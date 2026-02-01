@@ -4,18 +4,20 @@ import { Briefcase, GraduationCap, Banknote, Sparkles, FileText, Lightbulb, Arro
 import Image from 'next/image';
 import Link from 'next/link';
 import { PopularTrainings } from '@/components/popular-trainings';
+import placeholderImages from '@/lib/placeholder-images.json';
 
 export default function Home() {
   return (
     <div>
       <section className="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center text-white">
         <Image 
-          src="/images/hero-background.jpg" 
+          src={placeholderImages.heroBackground.src}
           alt="Happy diverse people working together"
           fill={true}
+          priority
           style={{objectFit: "cover"}}
           className="absolute z-0"
-          data-ai-hint="happy diverse people"
+          data-ai-hint={placeholderImages.heroBackground.hint}
         />
         <div className="absolute inset-0 bg-black/50 z-10"></div>
         <div className="relative z-20 container mx-auto px-4 md:px-6">

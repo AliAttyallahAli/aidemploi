@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Users, Briefcase, Award } from 'lucide-react';
 import Image from 'next/image';
 import { PageHeader } from '@/components/page-header';
+import placeholderImages from '@/lib/placeholder-images.json';
 
 const stats = [
   { icon: Users, value: '5,000+', label: 'Personnes aidées' },
@@ -52,7 +53,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="rounded-lg overflow-hidden shadow-lg aspect-video">
-             <Image src="/images/about-team.png" alt="Team members of ONG AIDEEMPLOI" width={600} height={400} className="w-full h-full object-cover" data-ai-hint="team meeting" />
+             <Image src={placeholderImages.aboutTeam.src} alt="Team members of ONG AIDEEMPLOI" width={placeholderImages.aboutTeam.width} height={placeholderImages.aboutTeam.height} className="w-full h-full object-cover" data-ai-hint={placeholderImages.aboutTeam.hint} />
           </div>
         </section>
 

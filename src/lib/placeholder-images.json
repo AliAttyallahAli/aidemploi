@@ -1,0 +1,176 @@
+{
+  "logo": {
+    "src": "https://picsum.photos/seed/logo/32/32",
+    "width": 32,
+    "height": 32,
+    "hint": "company logo"
+  },
+  "heroBackground": {
+    "src": "https://picsum.photos/seed/hero/1280/720",
+    "width": 1280,
+    "height": 720,
+    "hint": "happy diverse people"
+  },
+  "aboutTeam": {
+    "src": "https://picsum.photos/seed/aboutTeam/600/400",
+    "width": 600,
+    "height": 400,
+    "hint": "team meeting"
+  },
+  "microFinance": {
+    "src": "https://picsum.photos/seed/microFinance/600/400",
+    "width": 600,
+    "height": 400,
+    "hint": "small business"
+  },
+  "companyLogos": {
+    "techSolutions": {
+      "src": "https://picsum.photos/seed/tech/80/80",
+      "width": 80,
+      "height": 80,
+      "hint": "tech logo"
+    },
+    "financePro": {
+      "src": "https://picsum.photos/seed/finance/80/80",
+      "width": 80,
+      "height": 80,
+      "hint": "finance logo"
+    },
+    "creativeAgency": {
+      "src": "https://picsum.photos/seed/creative/80/80",
+      "width": 80,
+      "height": 80,
+      "hint": "creative logo"
+    },
+    "batiPlus": {
+      "src": "https://picsum.photos/seed/building/80/80",
+      "width": 80,
+      "height": 80,
+      "hint": "construction logo"
+    },
+    "cliniqueSagesse": {
+      "src": "https://picsum.photos/seed/clinic/80/80",
+      "width": 80,
+      "height": 80,
+      "hint": "health logo"
+    },
+    "distribExpress": {
+      "src": "https://picsum.photos/seed/delivery/80/80",
+      "width": 80,
+      "height": 80,
+      "hint": "delivery logo"
+    }
+  },
+  "trainingImages": {
+    "management": {
+      "src": "https://picsum.photos/seed/management/600/400",
+      "width": 600,
+      "height": 400,
+      "hint": "project management"
+    },
+    "informatique": {
+      "src": "https://picsum.photos/seed/informatique/600/400",
+      "width": 600,
+      "height": 400,
+      "hint": "web development"
+    },
+    "marketing": {
+      "src": "https://picsum.photos/seed/marketing/600/400",
+      "width": 600,
+      "height": 400,
+      "hint": "digital marketing"
+    },
+    "finance": {
+      "src": "https://picsum.photos/seed/tfinance/600/400",
+      "width": 600,
+      "height": 400,
+      "hint": "corporate finance"
+    },
+    "entrepreneuriat": {
+      "src": "https://picsum.photos/seed/entrepreneur/600/400",
+      "width": 600,
+      "height": 400,
+      "hint": "startup business"
+    },
+    "langues": {
+      "src": "https://picsum.photos/seed/languages/600/400",
+      "width": 600,
+      "height": 400,
+      "hint": "language learning"
+    }
+  },
+  "avatars": {
+    "user": {
+      "src": "https://picsum.photos/seed/userAvatar/100/100",
+      "width": 100,
+      "height": 100,
+      "hint": "user portrait"
+    },
+    "instructor1": {
+      "src": "https://picsum.photos/seed/instructor1/100/100",
+      "width": 100,
+      "height": 100,
+      "hint": "professional portrait"
+    },
+    "instructor2": {
+      "src": "https://picsum.photos/seed/instructor2/100/100",
+      "width": 100,
+      "height": 100,
+      "hint": "developer portrait"
+    },
+    "instructor3": {
+      "src": "https://picsum.photos/seed/instructor3/100/100",
+      "width": 100,
+      "height": 100,
+      "hint": "marketing expert"
+    },
+    "instructor4": {
+      "src": "https://picsum.photos/seed/instructor4/100/100",
+      "width": 100,
+      "height": 100,
+      "hint": "finance expert"
+    },
+    "instructor5": {
+      "src": "https://picsum.photos/seed/instructor5/100/100",
+      "width": 100,
+      "height": 100,
+      "hint": "entrepreneur portrait"
+    },
+    "instructor6": {
+      "src": "https://picsum.photos/seed/instructor6/100/100",
+      "width": 100,
+      "height": 100,
+      "hint": "teacher portrait"
+    },
+    "recentUser1": {
+      "src": "https://picsum.photos/seed/recentUser1/40/40",
+      "width": 40,
+      "height": 40,
+      "hint": "person portrait"
+    },
+    "recentUser2": {
+      "src": "https://picsum.photos/seed/recentUser2/40/40",
+      "width": 40,
+      "height": 40,
+      "hint": "person portrait"
+    },
+    "recentUser3": {
+      "src": "https://picsum.photos/seed/recentUser3/40/40",
+      "width": 40,
+      "height": 40,
+      "hint": "person portrait"
+    },
+    "recentUser4": {
+      "src": "https://picsum.photos/seed/recentUser4/40/40",
+      "width": 40,
+      "height": 40,
+      "hint": "person portrait"
+    },
+    "recentUser5": {
+      "src": "https://picsum.photos/seed/recentUser5/40/40",
+      "width": 40,
+      "height": 40,
+      "hint": "person portrait"
+    }
+  }
+}
