@@ -1,8 +1,10 @@
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Briefcase, GraduationCap, Banknote, Sparkles, FileText, Lightbulb, ArrowRight } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Briefcase, GraduationCap, Banknote, Sparkles, FileText, Lightbulb, ArrowRight, Clock, BarChart } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { trainingPrograms } from './training/data';
+import { Badge } from '@/components/ui/badge';
 
 export default function Home() {
   return (
@@ -95,6 +97,51 @@ export default function Home() {
       </section>
 
       <section className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">Nos Formations Populaires</h2>
+            <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
+              Découvrez les formations les plus prisées pour développer vos compétences.
+            </p>
+          </div>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {trainingPrograms.slice(0, 3).map((program) => (
+              <Card key={program.id} className="flex flex-col hover:shadow-xl transition-shadow duration-300">
+                <CardHeader>
+                    <div className="relative h-48 w-full mb-4">
+                        <Image src={program.image} alt={program.title} fill style={{objectFit: 'cover'}} className="rounded-t-md" />
+                    </div>
+                    <Badge variant="secondary" className="w-fit">{program.category}</Badge>
+                    <CardTitle className="font-headline text-xl pt-2">{program.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                    <p className="text-sm text-muted-foreground line-clamp-3">{program.description}</p>
+                     <div className="mt-4 flex flex-col space-y-2 text-sm">
+                      <div className="flex items-center gap-2 text-muted-foreground">
+                        <Clock className="h-4 w-4 text-primary" /> Durée: {program.duration}
+                      </div>
+                      <div className="flex items-center gap-2 text-muted-foreground">
+                        <BarChart className="h-4 w-4 text-primary" /> Niveau: {program.level}
+                      </div>
+                    </div>
+                </CardContent>
+                <CardFooter>
+                    <Button asChild className="w-full">
+                      <Link href={`/training/${program.id}`}>Plus de détails <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                    </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+           <div className="mt-12 text-center">
+                <Button asChild size="lg" variant="outline">
+                    <Link href="/training">Voir toutes les formations</Link>
+                </Button>
+            </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24 bg-muted">
         <div className="container mx-auto px-4 md:px-6">
             <div className="bg-card p-8 rounded-lg shadow-md flex flex-col md:flex-row items-center justify-between gap-8">
                 <div>
